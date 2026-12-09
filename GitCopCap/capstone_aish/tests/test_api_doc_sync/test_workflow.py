@@ -31,6 +31,9 @@ class WorkflowTests(unittest.TestCase):
         self.assertIn("--baseline-root .", workflow)
         self.assertIn("continue-on-error: true", workflow)
         self.assertIn("const { owner, repo } = context.repo;", workflow)
+        self.assertNotIn("### Detected changes", workflow)
+        self.assertNotIn("appendList(", workflow)
+        self.assertNotIn("added_schema_fields", workflow)
 
     def test_workflow_and_doc_sync_yaml_are_safe_valid_yaml(self):
         workflow = yaml.safe_load(

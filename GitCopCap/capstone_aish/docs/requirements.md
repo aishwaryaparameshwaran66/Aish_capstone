@@ -20,6 +20,10 @@ The system does not push generated documentation automatically, publish to
 Confluence, or extract API facts directly from framework source annotations.
 Repository-only OpenAPI artifacts are not the primary discovery source.
 
+The test fixture uses an e-commerce API (`GET /products` and `POST /orders`)
+to demonstrate documentation drift. The synchronization engine itself remains
+domain-neutral and accepts any supported OpenAPI 3.0 or 3.1 document.
+
 ## 2. Approved functional requirements
 
 - **FR-1 — Configuration:** Read `startup_command`, `openapi_url`, and

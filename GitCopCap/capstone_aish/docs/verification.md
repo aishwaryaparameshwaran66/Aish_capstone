@@ -32,7 +32,7 @@ Command:
 git diff --check
 ```
 
-Recorded result: **Passed** in the previous implementation verification.
+Recorded result: **Passed** in this verification.
 
 ## 4. YAML validation
 
@@ -49,39 +49,28 @@ Recorded result: **Workflow and configuration YAML valid.**
 The mock application exposes:
 
 - `GET /health`
-- `GET /patients`
-- A `Patient` schema with `patient_id`, `first_name`, `email`, and `phone` fields.
+- `GET /products`
+- `POST /orders`
+- `Product`, `CreateOrder`, `Order`, and `OrderItem` schemas.
 
-The generated drift report recorded:
+The e-commerce operations and schemas are absent from the committed
+health-only baseline. The CLI reported two added operations (`GET /products`
+and `POST /orders`), three total paths, four schemas, no missing baseline, and
+no missing facts. It returned exit code `1` as expected; the suggested patch
+contains the documentation changes.
 
-- Added path: `/patients`
-- Added operation: `GET /patients`
-- Added schema: `Patient`
-- Added schema fields: `email`, `first_name`, `patient_id`, and `phone`
-- Changed fact groups: `paths`, `operations`, and `schemas`
-- `has_drift`: `true`
-- `missing_baseline`: `false`
-- `missing_facts`: empty
+A separate clean-baseline integration scenario returns exit code `0`.
 
-The CLI returned exit code `1`, as expected when documentation drift is detected.
-
-A separate clean-baseline scenario was also tested and returned exit code `0`.
-
-## 6. Hosted GitHub Actions demonstration
+## 6. Historical hosted GitHub Actions demonstration
 
 Pull request:
 
 [PR #4 â€” Demo: Detect API documentation drift](https://github.com/jegatheshsakthivelarunachalam/capstone_aj/pull/4)
 
-Recorded workflow behavior:
-
-- **Generate and check API documentation:** Failed as expected because the demonstration intentionally introduces API documentation drift.
-- **Report API documentation drift:** Succeeded.
-- The pull-request comment displayed detailed changes, including `GET /patients` and the added `Patient` schema fields.
-
-The demonstration validates both drift detection and successful reporting.
-
-PR #4 is intentionally a drift demonstration. It must not be merged as-is because it introduces deliberate drift.
+This earlier hosted demonstration used a patient API sample and is retained as
+historical evidence. It does not represent the current local e-commerce
+fixture. The current workflow posts summary counts/status only; detailed facts
+are available in the report artifact.
 
 ## 7. GitHub Copilot SDLC assets
 
@@ -109,6 +98,8 @@ These assets provide structured guidance for the development lifecycle. Their pr
 
 The local test suite, compilation, YAML validation, and drift demonstration have recorded successful results.
 
-The hosted PR demonstration confirms that intentional drift is detected and that the reporting job can publish detailed findings.
+The local mock-app tests verify the e-commerce sample and its drift behavior.
+The hosted PR demonstration is historical evidence from the earlier sample
+domain.
 
 The workflow trust-boundary limitation remains unresolved and must be considered before using this workflow as a security-critical enforcement mechanism.

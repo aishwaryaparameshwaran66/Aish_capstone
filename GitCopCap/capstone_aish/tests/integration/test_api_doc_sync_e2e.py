@@ -46,6 +46,10 @@ class EndToEndWorkflowTests(unittest.TestCase):
                 self.assertEqual(result.exit_code, 0)
                 self.assertFalse(result.report["has_drift"])
                 self.assertFalse(result.report["missing_baseline"])
+                self.assertIn("GET /products", result.candidate_markdown)
+                self.assertIn("POST /orders", result.candidate_markdown)
+                self.assertIn("Product", result.candidate_markdown)
+                self.assertIn("CreateOrder", result.candidate_markdown)
         finally:
             application.stop()
 

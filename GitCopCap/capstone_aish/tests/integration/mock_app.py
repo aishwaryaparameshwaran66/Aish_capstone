@@ -25,19 +25,46 @@ class MockApplication:
                         }
                     }
                 },
-                "/patients": {
+                "/products": {
                     "get": {
-                        "summary": "List patients",
+                        "summary": "List products",
                         "responses": {
                             "200": {
-                                "description": "Patient list",
+                                "description": "Product catalog",
                                 "content": {
                                     "application/json": {
                                         "schema": {
                                             "type": "array",
                                             "items": {
-                                                "$ref": "#/components/schemas/Patient"
+                                                "$ref": "#/components/schemas/Product"
                                             }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "/orders": {
+                    "post": {
+                        "summary": "Create an order",
+                        "requestBody": {
+                            "required": True,
+                            "content": {
+                                "application/json": {
+                                    "schema": {
+                                        "$ref": "#/components/schemas/CreateOrder"
+                                    }
+                                }
+                            }
+                        },
+                        "responses": {
+                            "201": {
+                                "description": "Order created",
+                                "content": {
+                                    "application/json": {
+                                        "schema": {
+                                            "$ref": "#/components/schemas/Order"
                                         }
                                     }
                                 }
@@ -48,13 +75,50 @@ class MockApplication:
             },
             "components": {
                 "schemas": {
-                    "Patient": {
+                    "Product": {
                         "type": "object",
                         "properties": {
-                            "patient_id": {"type": "integer"},
-                            "first_name": {"type": "string"},
-                            "email": {"type": "string"},
-                            "phone": {"type": "string"}
+                            "product_id": {"type": "integer"},
+                            "name": {"type": "string"},
+                            "description": {"type": "string"},
+                            "price": {"type": "number"},
+                            "inventory_count": {"type": "integer"}
+                        }
+                    },
+                    "CreateOrder": {
+                        "type": "object",
+                        "required": ["customer_email", "items"],
+                        "properties": {
+                            "customer_email": {"type": "string"},
+                            "items": {
+                                "type": "array",
+                                "items": {
+                                    "$ref": "#/components/schemas/OrderItem"
+                                }
+                            }
+                        }
+                    },
+                    "Order": {
+                        "type": "object",
+                        "properties": {
+                            "order_id": {"type": "integer"},
+                            "customer_email": {"type": "string"},
+                            "status": {"type": "string"},
+                            "total": {"type": "number"},
+                            "items": {
+                                "type": "array",
+                                "items": {
+                                    "$ref": "#/components/schemas/OrderItem"
+                                }
+                            }
+                        }
+                    },
+                    "OrderItem": {
+                        "type": "object",
+                        "properties": {
+                            "product_id": {"type": "integer"},
+                            "quantity": {"type": "integer"},
+                            "unit_price": {"type": "number"}
                         }
                     }
                 }
@@ -112,7 +176,7 @@ class MockApplication:
         status: int,
         payload: dict[str, Any],
     ) -> None:
-        body = json.dumps(payload, sort_keys=True).encode("utf-8")
+        body = json.dumps(payload).encode("utf-8")
         MockApplication._send_bytes(
             handler,
             status,

@@ -4,7 +4,8 @@
 
 Implements an automated API Documentation Sync pipeline that starts a configured application, retrieves its live OpenAPI specification, generates Markdown documentation, and detects semantic drift against the committed baseline.
 
-The implementation preserves the existing Technical Profile Generator and provides detailed pull-request drift reporting.
+The implementation preserves the existing Technical Profile Generator and
+provides summary-only pull-request drift comments with detailed report artifacts.
 
 ## Changes Made
 
@@ -29,18 +30,19 @@ Recorded result: **150 tests passed.**
 Additional recorded checks:
 
 - `python -m compileall -q src tests` â€” passed.
-- `git diff --check` â€” passed during previous implementation verification.
+- `git diff --check` â€” passed during this verification.
 - Workflow and configuration YAML validation â€” passed.
 
 ## Hosted Demonstration
 
-[PR #4 â€” Demo: Detect API documentation drift](https://github.com/jegatheshsakthivelarunachalam/capstone_aj/pull/4)
+[Historical PR #4 â€” Demo: Detect API documentation drift](https://github.com/jegatheshsakthivelarunachalam/capstone_aj/pull/4)
 
-- Documentation build failed as expected because the demonstration introduces intentional API drift.
-- Drift reporting job succeeded.
-- Detailed PR comment identified `GET /patients` and the added `Patient` schema fields.
+- The hosted demonstration used an earlier patient API sample and is retained as historical evidence.
+- The current local mock app demonstrates `GET /products` and `POST /orders`.
+- Current PR comments contain summary status/counts; detailed API changes are available in the report artifact.
 
-**PR #4 is a demonstration PR. Do not merge it as-is**, because it intentionally introduces drift.
+The current e-commerce mock deliberately differs from the health-only baseline,
+so a local drift run fails as expected.
 
 ## Known Limitations
 

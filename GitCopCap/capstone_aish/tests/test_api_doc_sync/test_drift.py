@@ -81,21 +81,21 @@ class DriftTests(unittest.TestCase):
             openapi_version="3.1.0",
             paths=(
                 PathFact(path="/health"),
-                PathFact(path="/patients"),
+                PathFact(path="/products"),
             ),
             operations=(
                 OperationFact(path="/health", method="GET"),
-                OperationFact(path="/patients", method="GET"),
+                OperationFact(path="/products", method="GET"),
             ),
         )
 
         result = compare_models(baseline, candidate)
 
         self.assertTrue(result.has_drift)
-        self.assertEqual(result.changes["added_paths"], ["/patients"])
+        self.assertEqual(result.changes["added_paths"], ["/products"])
         self.assertEqual(
             result.changes["added_operations"],
-            ["GET /patients"],
+            ["GET /products"],
         )
 
     def test_added_schema_and_fields_are_reported(self):
@@ -104,13 +104,13 @@ class DriftTests(unittest.TestCase):
             openapi_version="3.1.0",
             schemas=(
                 SchemaFact(
-                    name="Patient",
+                    name="Product",
                     media_type="schema",
                     schema={
                         "type": "object",
                         "properties": {
-                            "patient_id": {"type": "integer"},
-                            "email": {"type": "string"},
+                            "product_id": {"type": "integer"},
+                            "price": {"type": "number"},
                         },
                     },
                 ),
@@ -119,10 +119,10 @@ class DriftTests(unittest.TestCase):
 
         result = compare_models(baseline, candidate)
 
-        self.assertIn("Patient", result.changes["added_schemas"])
+        self.assertIn("Product", result.changes["added_schemas"])
         self.assertEqual(
-            result.changes["added_schema_fields"]["Patient"],
-            ["email", "patient_id"],
+            result.changes["added_schema_fields"]["Product"],
+            ["price", "product_id"],
         )
 
     def test_removed_schema_field_is_reported(self):
@@ -130,13 +130,13 @@ class DriftTests(unittest.TestCase):
             openapi_version="3.1.0",
             schemas=(
                 SchemaFact(
-                    name="Patient",
+                    name="Product",
                     media_type="schema",
                     schema={
                         "type": "object",
                         "properties": {
-                            "patient_id": {"type": "integer"},
-                            "phone": {"type": "string"},
+                            "product_id": {"type": "integer"},
+                            "inventory_count": {"type": "integer"},
                         },
                     },
                 ),
@@ -146,12 +146,12 @@ class DriftTests(unittest.TestCase):
             openapi_version="3.1.0",
             schemas=(
                 SchemaFact(
-                    name="Patient",
+                    name="Product",
                     media_type="schema",
                     schema={
                         "type": "object",
                         "properties": {
-                            "patient_id": {"type": "integer"},
+                            "product_id": {"type": "integer"},
                         },
                     },
                 ),
@@ -161,8 +161,8 @@ class DriftTests(unittest.TestCase):
         result = compare_models(baseline, candidate)
 
         self.assertEqual(
-            result.changes["removed_schema_fields"]["Patient"],
-            ["phone"],
+            result.changes["removed_schema_fields"]["Product"],
+            ["inventory_count"],
         )
 
     def test_optional_not_found_values_are_not_missing_facts(self):

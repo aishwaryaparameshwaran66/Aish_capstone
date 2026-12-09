@@ -60,6 +60,8 @@ python -m api_doc_sync --help
 
 python -m api_doc_sync `
     --config .github/doc-sync.yml `
+    --app-root . `
+    --baseline-root . `
     --report build/report.json `
     --patch build/docs-api.patch
 ```
@@ -78,20 +80,27 @@ The workflow in `.github/workflows/api-doc-sync.yml`:
 - Runs the documentation build with read-only permissions.
 - Compares generated documentation with the committed baseline.
 - Fails the build check when semantic drift is detected.
-- Generates a detailed drift report covering paths, operations, schemas, and schema fields.
+- Generates a machine-readable drift report covering paths, operations, schemas, and schema fields.
 - Uploads the patch artifact for five days.
 - Creates or updates a pull-request comment when permissions allow.
 - Does not automatically commit or push generated documentation.
 
 ### Demonstration
 
-PR #4 demonstrates intentional API documentation drift:
+The local mock application demonstrates an e-commerce API:
 
-[Demo: Detect API documentation drift](https://github.com/jegatheshsakthivelarunachalam/capstone_aj/pull/4)
+- `GET /products` lists products.
+- `POST /orders` creates an order.
+- `Product`, `CreateOrder`, `Order`, and `OrderItem` schemas describe the payloads.
 
-The mock API introduces `GET /patients` and a `Patient` schema. The workflow detects the additions, fails the documentation check as expected, and successfully publishes the detailed report.
+The committed `docs/api.md` baseline intentionally contains only the health
+operation, so running the configured mock app detects the e-commerce paths and
+schemas as documentation drift. The check fails as expected and emits a
+sanitized report and suggested patch. The PR comment contains summary counts
+and status only.
 
-**Important:** PR #4 is a demonstration PR and must not be merged as-is because it intentionally introduces documentation drift.
+The API sync engine remains domain-neutral; the e-commerce API is its sample
+application, not a restriction on the OpenAPI documents it can process.
 
 ### Security limitation
 
@@ -155,4 +164,6 @@ See the `docs/` directory for requirements, architecture, design decisions, usag
 
 ## Project status
 
-The implementation and intentional drift demonstration have been completed and verified. The final documentation and trainer submission report are being prepared. The PR-visible workflow trust-boundary limitation remains an open security consideration.
+The implementation and e-commerce drift demonstration are available for local
+verification. The PR-visible workflow trust-boundary limitation remains an
+open security consideration.

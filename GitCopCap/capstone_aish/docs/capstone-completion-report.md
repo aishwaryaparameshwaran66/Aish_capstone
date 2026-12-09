@@ -168,27 +168,39 @@ Python 3.10 was not available for local verification; refer to the hosted CI wor
 
 ## 9. Practical Demonstration
 
-The project includes an intentional API documentation drift demonstration.
+The project includes an e-commerce API documentation drift demonstration.
 
-Pull request:
+Historical hosted reference:
 
-[PR #4 â€” Demo: Detect API documentation drift](https://github.com/jegatheshsakthivelarunachalam/capstone_aj/pull/4)
+[Historical PR #4 â€” Patient API drift demo](https://github.com/jegatheshsakthivelarunachalam/capstone_aj/pull/4)
 
-The mock application introduces:
+The local mock application exposes:
 
-- A new `GET /patients` endpoint.
-- A new `Patient` schema.
-- Four fields: `patient_id`, `first_name`, `email`, and `phone`.
+- `GET /products` for the product catalog.
+- `POST /orders` for order creation.
+- `Product`, `CreateOrder`, `Order`, and `OrderItem` schemas.
 
-The workflow detects these additions and reports the affected paths, operations, schemas, and fields.
+The committed API documentation baseline intentionally contains only the
+health operation. Running the configured mock app therefore detects the
+e-commerce paths and schemas as drift, produces a report and suggested patch,
+and returns a nonzero result as expected. The pull-request comment contains
+summary counts and status only; detailed findings remain in the report
+artifact.
 
-Recorded hosted behavior:
+The API synchronization implementation remains domain-neutral. The e-commerce
+fixture is a demonstration, not a restriction on supported APIs.
+
+The linked hosted PR #4 is a historical demonstration using an earlier sample
+domain; it is not evidence for the current e-commerce fixture.
+
+Recorded behavior from that historical run:
 
 - Generate and check API documentation job: failed as expected because drift was introduced.
 - Report API documentation drift job: succeeded.
 - Detailed pull-request comment: successfully displayed the detected changes.
 
-**Important:** PR #4 is an intentional demonstration and must not be merged as-is because it contains deliberate documentation drift.
+**Important:** The historical PR #4 intentionally introduced drift and must
+not be merged as-is. It is not the current e-commerce demonstration.
 
 ## 10. Security Considerations
 
@@ -233,7 +245,8 @@ The capstone demonstrates an automated approach to detecting API documentation d
 
 It combines OpenAPI processing, semantic comparison, Markdown generation, test automation, GitHub Actions reporting, and security-aware implementation practices.
 
-The practical pull-request demonstration confirms that the system can identify intentional API changes and present detailed findings to reviewers.
+The local e-commerce fixture confirms that the system can identify intentional
+API changes and provide detailed findings through the report artifact.
 
 The project also demonstrates structured use of GitHub Copilot SDLC assets while preserving the existing Technical Profile Generator.
 

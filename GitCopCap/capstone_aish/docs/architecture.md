@@ -538,6 +538,10 @@ The workflow smoke test verifies:
 
 Integration and semantic-drift tests are optional unless separately approved.
 
+The isolated mock application used by integration tests models an e-commerce
+API with product-listing and order-creation operations. This is sample data
+only; production synchronization remains domain-neutral.
+
 ## 13. Requirement traceability
 
 | Requirement | Architecture component | Trace evidence |
